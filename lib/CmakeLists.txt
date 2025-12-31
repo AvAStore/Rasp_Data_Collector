@@ -1,9 +1,15 @@
 add_library(bmp280 STATIC
     bmp280/bmp280.c
 )
+add_library(neogps STATIC
+    neogps/neogps.c
+)
 
 target_include_directories(bmp280 PUBLIC
     ${CMAKE_CURRENT_LIST_DIR}/bmp280
+)
+target_include_directories(neogps PUBLIC
+    ${CMAKE_CURRENT_LIST_DIR}/neogps
 )
 
 target_link_libraries(bmp280
@@ -11,4 +17,9 @@ target_link_libraries(bmp280
     hardware_i2c
     hardware_pio
     FreeRTOS
+)
+
+target_link_libraries(neogps
+    pico_stdlib
+    pico_time
 )

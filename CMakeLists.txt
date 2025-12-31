@@ -46,8 +46,8 @@ pico_set_program_version(D_Collector "0.1")
 pico_generate_pio_header(D_Collector ${CMAKE_CURRENT_LIST_DIR}/blink.pio)
 
 # Modify the below lines to enable/disable output over UART/USB
-pico_enable_stdio_uart(D_Collector 1)
-pico_enable_stdio_usb(D_Collector 0)
+pico_enable_stdio_uart(D_Collector 0)
+pico_enable_stdio_usb(D_Collector 1)
 
 # Add the standard library to the build
 target_link_libraries(D_Collector
@@ -72,10 +72,12 @@ target_include_directories(FreeRTOS PUBLIC FreeRTOS-Kernel/include inc/ FreeRTOS
 # Add any user requested libraries
 target_link_libraries(D_Collector 
         hardware_i2c
+        hardware_uart
         hardware_dma
         hardware_pio
         FreeRTOS
         bmp280
+        neogps
         )
 
 pico_add_extra_outputs(D_Collector)
